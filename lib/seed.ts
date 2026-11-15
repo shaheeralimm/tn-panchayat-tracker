@@ -44,6 +44,7 @@ const g = (n: number, y: number, mo: number, d: number, o: Partial<Grievance> & 
   ticketId: `GRV-${y}-${String(n).padStart(3, "0")}`,
   mobileNumber: "9876543210",
   photoUrl: "",
+  subject: o.description.split(/[.!?]/)[0].slice(0, 100),
   adminReply: null,
   createdAt: new Date(Date.UTC(y, mo - 1, d, 5)).toISOString(),
   updatedAt: new Date(Date.UTC(y, mo - 1, d + 3, 5)).toISOString(),
@@ -51,12 +52,12 @@ const g = (n: number, y: number, mo: number, d: number, o: Partial<Grievance> & 
 })
 
 export const seedGrievances = (): Grievance[] => [
-  g(1, 2026, 5, 4, { citizenName: "Ravi K", wardNumber: 1, category: "Water supply", description: "No water in the street tap for six days.", status: "RESOLVED", adminReply: "Pump motor was replaced on 8 May and supply is restored. Thank you for reporting." }),
-  g(2, 2026, 6, 14, { citizenName: "Meena S", wardNumber: 3, category: "Street lights", description: "Four street lights near the bus stop have not worked for two weeks.", status: "RESOLVED", adminReply: "All four fittings were replaced with LED units on 20 June." }),
-  g(3, 2026, 8, 2, { citizenName: "Anand P", wardNumber: 6, category: "Drainage & sanitation", description: "Drain behind the market is blocked and overflowing onto the road.", status: "RESOLVED", adminReply: "Drain desilted by the labour cooperative. Please report again if it recurs." }),
-  g(4, 2026, 9, 21, { citizenName: "Latha R", wardNumber: 2, category: "Roads & streets", description: "Large potholes on the Colony main road.", status: "IN_PROGRESS" }),
-  g(5, 2026, 10, 8, { citizenName: "Suresh M", wardNumber: 5, category: "Waste & cleanliness", description: "Garbage is not collected from our lane for a week.", status: "VERIFIED" }),
-  g(6, 2026, 11, 10, { citizenName: "Divya T", wardNumber: 8, category: "Water supply", description: "Low pressure in the tap water every morning.", status: "SUBMITTED" }),
-  g(1, 2025, 6, 11, { citizenName: "Karthik V", wardNumber: 4, category: "Roads & streets", description: "Broken culvert slab near the school gate.", status: "RESOLVED", adminReply: "Slab rebuilt and school gate path cleared." }),
-  g(2, 2025, 11, 3, { citizenName: "Bharathi N", wardNumber: 7, category: "Electricity", description: "Transformer hums loudly and sparks at night.", status: "RESOLVED", adminReply: "Forwarded to TNEB; transformer serviced on 9 November." }),
+  g(1, 2026, 5, 4, { citizenName: "Ravi K", wardNumber: 1, category: "Jal Jeevan Water", description: "No water in the street tap for six days.", status: "RESOLVED", adminReply: "Pump motor was replaced on 8 May and supply is restored. Thank you for reporting." }),
+  g(2, 2026, 6, 14, { citizenName: "Meena S", wardNumber: 3, category: "Streetlights & Solar", description: "Four street lights near the bus stop have not worked for two weeks.", status: "RESOLVED", adminReply: "All four fittings were replaced with LED units on 20 June." }),
+  g(3, 2026, 8, 2, { citizenName: "Anand P", wardNumber: 6, category: "Roads & Drainage", description: "Drain behind the market is blocked and overflowing onto the road.", status: "RESOLVED", adminReply: "Drain desilted by the labour cooperative. Please report again if it recurs." }),
+  g(4, 2026, 9, 21, { citizenName: "Latha R", wardNumber: 2, category: "Roads & Drainage", description: "Large potholes on the Colony main road.", status: "IN_PROGRESS" }),
+  g(5, 2026, 10, 8, { citizenName: "Suresh M", wardNumber: 5, category: "Waste & SBM", description: "Garbage is not collected from our lane for a week.", status: "VERIFIED" }),
+  g(6, 2026, 11, 10, { citizenName: "Divya T", wardNumber: 8, category: "Jal Jeevan Water", description: "Low pressure in the tap water every morning.", status: "SUBMITTED" }),
+  g(1, 2025, 6, 11, { citizenName: "Karthik V", wardNumber: 4, category: "Roads & Drainage", description: "Broken culvert slab near the school gate.", status: "RESOLVED", adminReply: "Slab rebuilt and school gate path cleared." }),
+  g(2, 2025, 11, 3, { citizenName: "Bharathi N", wardNumber: 7, category: "Other Civic Issue", description: "Transformer hums loudly and sparks at night.", status: "RESOLVED", adminReply: "Forwarded to TNEB; transformer serviced on 9 November." }),
 ]

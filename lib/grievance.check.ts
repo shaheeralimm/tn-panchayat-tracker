@@ -22,7 +22,7 @@ assert.equal(fyOfDate("2026-04-01"), "2026-27")
 assert.equal(resolveFy("2025-26"), "2025-26")
 assert.ok(["2025-26", "2026-27"].includes(resolveFy("bogus")))
 
-const ok = { citizenName: "Ravi", mobileNumber: "98765 43210", wardNumber: "3", category: "Water supply", description: "No water for a week." }
+const ok = { citizenName: "Ravi", mobileNumber: "98765 43210", wardNumber: "3", category: "Jal Jeevan Water", subject: "No water supply", description: "No water for a week." }
 assert.equal(grievanceSchema.parse(ok).mobileNumber, "9876543210")
 assert.ok(!grievanceSchema.safeParse({ ...ok, wardNumber: "99" }).success)
 assert.ok(!grievanceSchema.safeParse({ ...ok, description: "short" }).success)

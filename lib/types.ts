@@ -19,18 +19,7 @@ export type WorkStatus = (typeof WORK_STATUSES)[number]
 export const GRIEVANCE_STATUSES = ["SUBMITTED", "VERIFIED", "IN_PROGRESS", "RESOLVED"] as const
 export type GrievanceStatus = (typeof GRIEVANCE_STATUSES)[number]
 
-export const GRIEVANCE_CATEGORIES = [
-  "Water supply",
-  "Roads & streets",
-  "Street lights",
-  "Drainage & sanitation",
-  "Waste & cleanliness",
-  "Electricity",
-  "Health",
-  "Education",
-  "Housing & schemes",
-  "Other",
-] as const
+export const GRIEVANCE_CATEGORIES = ["Streetlights & Solar", "Jal Jeevan Water", "Roads & Drainage", "Waste & SBM", "Funds & RTI", "Other Civic Issue"] as const
 
 export type FundReceipt = {
   id: string
@@ -64,6 +53,7 @@ export type Grievance = {
   mobileNumber: string // admin only; never sent to public pages
   wardNumber: number
   category: string
+  subject: string
   description: string
   photoUrl: string // "" when none
   status: GrievanceStatus
@@ -73,7 +63,7 @@ export type Grievance = {
 }
 
 /** What the public tracker shows: no name, mobile, description or photo. */
-export type TrackedTicket = Pick<Grievance, "ticketId" | "category" | "wardNumber" | "status" | "adminReply" | "createdAt" | "updatedAt">
+export type TrackedTicket = Pick<Grievance, "ticketId" | "subject" | "category" | "wardNumber" | "status" | "adminReply" | "createdAt" | "updatedAt">
 
 /** What the public feed shows: no name or mobile. */
 export type FeedTicket = TrackedTicket & Pick<Grievance, "description">

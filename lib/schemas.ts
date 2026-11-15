@@ -48,7 +48,8 @@ export const grievanceSchema = z.object({
   mobileNumber: z.string().refine(validMobile, "Enter a valid 10-digit mobile number.").transform(normMobile),
   wardNumber: ward,
   category: z.enum(GRIEVANCE_CATEGORIES, "Select a category."),
-  description: z.string().trim().min(10, "Describe the problem in at least 10 characters.").max(2000, "Description is too long (2000 characters max)."),
+  subject: z.string().trim().min(5, "Enter a short subject (5+ characters).").max(120, "Subject is too long (120 characters max)."),
+  description: z.string().trim().min(10, "Describe the problem in at least 10 characters.").max(600, "Description is too long (600 characters max)."),
 })
 
 export const grievanceUpdateSchema = z

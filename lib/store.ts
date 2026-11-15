@@ -48,7 +48,7 @@ export async function updateExpenditure(id: string, patch: Pick<Expenditure, "sp
 }
 
 /** Creates a grievance with the next GRV-<year>-<nnn> ticket for the current calendar year. */
-export async function createGrievance(input: Pick<Grievance, "citizenName" | "mobileNumber" | "wardNumber" | "category" | "description" | "photoUrl">) {
+export async function createGrievance(input: Pick<Grievance, "citizenName" | "mobileNumber" | "wardNumber" | "category" | "subject" | "description" | "photoUrl">) {
   const all = await getGrievances()
   const now = new Date()
   const year = now.getFullYear()
@@ -71,7 +71,8 @@ export async function updateGrievance(id: string, patch: { status: GrievanceStat
   return all[i]
 }
 
-export const toTracked = ({ ticketId, category, wardNumber, status, adminReply, createdAt, updatedAt }: Grievance): TrackedTicket => ({
-  ticketId, category, wardNumber, status, adminReply, createdAt, updatedAt,
+// The subject is withheld until an official has reviewed the grievance (ticket IDs are guessable).
+export const toTracked = ({ ticketId, subject, category, wardNumber, status, adminReply, createdAt, updatedAt }: Grievance): TrackedTicket => ({
+  ticketId, subject: status === "SUBMITTED" ? "" : subject, category, wardNumber, status, adminReply, createdAt, updatedAt,
 })
 export const toFeed = (g: Grievance): FeedTicket => ({ ...toTracked(g), description: g.description })

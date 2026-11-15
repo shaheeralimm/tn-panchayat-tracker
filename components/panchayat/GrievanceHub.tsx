@@ -6,8 +6,8 @@ import { GrievanceTimeline, useTicketLookup } from "./GrievanceTimeline"
 export function GrievanceHub({ feed }: { feed: React.ReactNode }) {
   const lookup = useTicketLookup()
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-start [&>*]:min-w-0">
-      <div id="lodge" className="lg:col-span-7 scroll-mt-24">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start [&>*]:min-w-0">
+      <div id="lodge-form" className="lg:col-span-6 scroll-mt-24">
         <GrievanceForm
           onSubmitted={(ticketId) => {
             lookup.setQuery(ticketId)
@@ -16,7 +16,7 @@ export function GrievanceHub({ feed }: { feed: React.ReactNode }) {
           }}
         />
       </div>
-      <div className="lg:col-span-5 flex flex-col gap-gutter-desktop">
+      <div className="lg:col-span-6 flex flex-col gap-space-md">
         <GrievanceTimeline lookup={lookup} />
         {feed}
       </div>

@@ -14,7 +14,7 @@ export async function POST(req: Request) {
   // Honeypot: real users never fill this hidden field. Pretend success to bots.
   if (form.get("website")) return NextResponse.json({ ticketId: "GRV-0000-000" })
 
-  const parsed = grievanceSchema.safeParse(Object.fromEntries(["citizenName", "mobileNumber", "wardNumber", "category", "description"].map((k) => [k, form.get(k) ?? ""])))
+  const parsed = grievanceSchema.safeParse(Object.fromEntries(["citizenName", "mobileNumber", "wardNumber", "category", "subject", "description"].map((k) => [k, form.get(k) ?? ""])))
   if (!parsed.success) return fail(firstError(parsed.error))
   const photo = form.get("photo")
   const file = photo instanceof File && photo.size > 0 ? photo : null

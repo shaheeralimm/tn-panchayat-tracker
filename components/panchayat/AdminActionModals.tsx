@@ -163,6 +163,7 @@ export function GrievanceReplyModal({ g, onClose }: { g: Grievance; onClose: () 
             <span><span className="text-outline">Ward: </span><strong>{g.wardNumber} · {wardName(g.wardNumber)}</strong></span>
             <span className="tabular-nums"><span className="text-outline">Filed: </span><strong>{fmtDate(g.createdAt)}</strong></span>
           </div>
+          <p className="font-display text-title-md text-on-surface">{g.subject}</p>
           <p className="text-body-md text-on-surface whitespace-pre-line">{g.description}</p>
           {g.photoUrl && <a href={g.photoUrl} target="_blank" rel="noopener noreferrer" className="text-primary font-semibold hover:underline">View attached photo ↗</a>}
           <Field label="Status">
