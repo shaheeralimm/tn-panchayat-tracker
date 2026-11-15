@@ -78,22 +78,27 @@ function TicketCard({ t }: { t: TrackedTicket }) {
         <span className="font-display text-title-md text-primary tabular-nums">{t.ticketId}</span>
         <span className="text-label-sm text-on-surface-variant">{t.category} • Ward {t.wardNumber} ({wardName(t.wardNumber)})</span>
       </div>
-      <ol className="grid grid-cols-4 gap-1" aria-label="Grievance progress">
+      <ol className="flex flex-col gap-space-md" aria-label="Grievance progress">
         {GRIEVANCE_STATUSES.map((s, i) => {
           const done = i < at || t.status === "RESOLVED"
           const current = i === at && t.status !== "RESOLVED"
+          const when = i === 0 ? t.createdAt : i === at ? t.updatedAt : null
           return (
-            <li key={s} className="flex flex-col items-center text-center gap-1.5 relative" aria-current={current ? "step" : undefined}>
-              {i > 0 && <span className={cn("absolute top-3.5 right-1/2 w-full h-0.5 -z-0", i <= at ? "bg-secondary" : "bg-outline-variant")} />}
-              <span className={cn("relative z-10 w-7 h-7 rounded-full flex items-center justify-center text-label-sm", done ? "bg-secondary text-on-secondary" : current ? "bg-tertiary-fixed text-tertiary ring-4 ring-tertiary-fixed-dim/40" : "bg-surface-container-highest text-on-surface-variant")}>
+            <li key={s} className="flex gap-3 relative" aria-current={current ? "step" : undefined}>
+              {i < GRIEVANCE_STATUSES.length - 1 && <span className={cn("absolute left-3.5 top-7 -bottom-4 w-0.5", i < at ? "bg-secondary" : "bg-outline-variant")} />}
+              <span className={cn("relative z-10 w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-label-sm", done ? "bg-secondary text-on-secondary" : current ? "bg-tertiary-fixed text-tertiary ring-4 ring-tertiary-fixed-dim/40" : "bg-surface-container-highest text-on-surface-variant")}>
                 {done ? <Check className="size-3.5" /> : i + 1}
               </span>
-              <span className={cn("text-label-sm", done || current ? "text-on-surface" : "text-on-surface-variant")}>{STEP_LABEL[s]}</span>
+              <div className="flex flex-col">
+                <span className={cn("text-label-lg", done || current ? "text-on-surface" : "text-on-surface-variant")}>
+                  Stage {i + 1}: {STEP_LABEL[s]} {current && <span className="ml-1 text-label-sm text-tertiary">Current stage</span>}
+                </span>
+                <span className="text-body-sm text-on-surface-variant tabular-nums">{when && (done || current) ? fmtDate(when) : "Pending"}</span>
+              </div>
             </li>
           )
         })}
       </ol>
-      <p className="text-label-sm text-on-surface-variant tabular-nums">Filed {fmtDate(t.createdAt)} • Updated {fmtDate(t.updatedAt)}</p>
       {t.adminReply ? (
         <div className="rounded-lg bg-surface-container-lowest p-space-sm border-l-4 border-secondary">
           <span className="text-label-sm text-secondary uppercase font-bold tracking-wider">Official reply</span>

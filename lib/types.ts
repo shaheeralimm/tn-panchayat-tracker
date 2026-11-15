@@ -75,5 +75,5 @@ export type Grievance = {
 /** What the public tracker shows: no name, mobile, description or photo. */
 export type TrackedTicket = Pick<Grievance, "ticketId" | "category" | "wardNumber" | "status" | "adminReply" | "createdAt" | "updatedAt">
 
-/** What the public "resolved" feed shows: no name or mobile. */
-export type ResolvedTicket = TrackedTicket & Pick<Grievance, "description">
+/** What the public feed shows: no name or mobile. */
+export type FeedTicket = TrackedTicket & Pick<Grievance, "description">

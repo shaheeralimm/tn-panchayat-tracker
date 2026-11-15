@@ -4,7 +4,7 @@ import { Check, CheckCircle2, Copy, ImagePlus, Loader2, Search } from "lucide-re
 import { GRIEVANCE_CATEGORIES } from "@/lib/types"
 import { validatePhoto } from "@/lib/grievance"
 import { WARDS } from "@/lib/wards"
-import { CARD } from "./theme"
+import { CARD, GRIEVANCE_ICON } from "./theme"
 
 export const INPUT = "w-full h-11 bg-surface-container-lowest text-on-surface text-body-md px-3 rounded-lg border border-outline-variant outline-none focus:border-primary focus:ring-[3px] focus:ring-primary-container/15 placeholder:text-outline"
 
@@ -24,6 +24,7 @@ export function GrievanceForm({ onSubmitted }: { onSubmitted: (ticketId: string)
   const [ticket, setTicket] = useState("")
   const [copied, setCopied] = useState(false)
   const [fileName, setFileName] = useState("")
+  const [text, setText] = useState("")
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -79,8 +80,8 @@ export function GrievanceForm({ onSubmitted }: { onSubmitted: (ticketId: string)
   return (
     <form onSubmit={onSubmit} className={`${CARD} p-space-lg flex flex-col gap-space-md`}>
       <div>
-        <span className="text-label-sm text-primary uppercase font-bold tracking-wider">Citizen Grievance</span>
-        <h2 className="font-display text-headline-sm text-on-surface">Raise a New Grievance</h2>
+        <span className="text-label-sm text-primary uppercase font-bold tracking-wider">Directly routed to the Panchayat Secretary</span>
+        <h2 className="font-display text-headline-sm text-on-surface">Lodge Public Grievance</h2>
       </div>
       {/* Honeypot: hidden from people, filled by bots. */}
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
@@ -102,19 +103,27 @@ export function GrievanceForm({ onSubmitted }: { onSubmitted: (ticketId: string)
             ))}
           </select>
         </Field>
-        <Field label="Category">
-          <select name="category" required defaultValue="" className={INPUT}>
-            <option value="" disabled>Select a category</option>
-            {GRIEVANCE_CATEGORIES.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </Field>
+
       </div>
-      <Field label="Grievance" hint="Say what the problem is, where, and since when.">
-        <textarea name="description" required minLength={10} maxLength={2000} rows={4} className={`${INPUT} h-auto py-2.5 resize-y`} />
+      <fieldset className="flex flex-col gap-1.5">
+        <legend className="text-label-lg text-on-surface mb-1.5">Public infrastructure category</legend>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-space-sm">
+          {GRIEVANCE_CATEGORIES.map((c, i) => {
+            const Icon = GRIEVANCE_ICON[c]
+            return (
+              <label key={c} className="cursor-pointer">
+                <input type="radio" name="category" value={c} required={i === 0} className="peer sr-only" />
+                <span className="flex flex-col items-center justify-center gap-1.5 h-[72px] px-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant text-label-sm text-center transition-colors hover:bg-surface-container-low peer-checked:bg-primary-container peer-checked:text-on-primary peer-checked:border-primary-container peer-focus-visible:ring-[3px] peer-focus-visible:ring-primary-container/25">
+                  <Icon className="size-5" /> {c}
+                </span>
+              </label>
+            )
+          })}
+        </div>
+      </fieldset>      <Field label="Incident details & exact landmark" hint={`${text.length} / 2000 characters. Say what the problem is, where, and since when.`}>
+        <textarea name="description" required minLength={10} maxLength={2000} rows={4} value={text} onChange={(e) => setText(e.target.value)} className={`${INPUT} h-auto py-2.5 resize-y`} />
       </Field>
-      <Field label="Photo (optional)" hint="JPG, PNG or WebP, up to 4 MB.">
+      <Field label="Photo evidence (optional)" hint="JPG, PNG or WebP, up to 4 MB.">
         <span className="flex items-center gap-3 px-3 h-11 rounded-lg border border-dashed border-outline-variant bg-surface-container-low cursor-pointer hover:bg-surface-container text-body-md text-on-surface-variant">
           <ImagePlus className="size-4 text-primary shrink-0" />
           <span className="truncate">{fileName || "Choose a photo"}</span>
@@ -124,7 +133,7 @@ export function GrievanceForm({ onSubmitted }: { onSubmitted: (ticketId: string)
       {error && <p role="alert" className="text-body-sm text-error">{error}</p>}
       <button type="submit" disabled={busy} className="h-11 inline-flex items-center justify-center gap-2 rounded-lg bg-primary-container text-on-primary text-label-lg hover:bg-primary transition-colors disabled:opacity-60 focus-visible:ring-[3px] focus-visible:ring-primary-container/25 outline-none">
         {busy && <Loader2 className="size-4 animate-spin" />}
-        {busy ? "Submitting..." : "Submit grievance"}
+        {busy ? "Submitting..." : "Submit Grievance & Generate Ticket ID"}
       </button>
     </form>
   )

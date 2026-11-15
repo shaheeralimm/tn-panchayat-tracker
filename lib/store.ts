@@ -1,7 +1,7 @@
 import { kvGet, kvIncr, kvSet } from "./kv.ts"
 import { formatTicket } from "./grievance.ts"
 import { seedExpenditures, seedGrievances, seedReceipts } from "./seed.ts"
-import type { Expenditure, FundReceipt, Grievance, GrievanceStatus, ResolvedTicket, TrackedTicket } from "./types.ts"
+import type { Expenditure, FundReceipt, Grievance, GrievanceStatus, FeedTicket, TrackedTicket } from "./types.ts"
 
 // Each collection is one JSON array under one key.
 // ponytail: read-modify-write isn't atomic; fine for a village-scale site with 1-2 admins.
@@ -74,4 +74,4 @@ export async function updateGrievance(id: string, patch: { status: GrievanceStat
 export const toTracked = ({ ticketId, category, wardNumber, status, adminReply, createdAt, updatedAt }: Grievance): TrackedTicket => ({
   ticketId, category, wardNumber, status, adminReply, createdAt, updatedAt,
 })
-export const toResolved = (g: Grievance): ResolvedTicket => ({ ...toTracked(g), description: g.description })
+export const toFeed = (g: Grievance): FeedTicket => ({ ...toTracked(g), description: g.description })

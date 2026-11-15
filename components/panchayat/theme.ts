@@ -20,3 +20,19 @@ export const CATEGORY_ICON: Record<WorkCategory, { Icon: LucideIcon; color: stri
 
 /** Shared bento card surface. */
 export const CARD = "bg-surface-container-lowest rounded-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]"
+
+import { Ellipsis, HeartPulse, House, Waves, Zap } from "lucide-react"
+import type { GRIEVANCE_CATEGORIES } from "@/lib/types"
+
+export const GRIEVANCE_ICON: Record<(typeof GRIEVANCE_CATEGORIES)[number], LucideIcon> = {
+  "Water supply": Droplets,
+  "Roads & streets": Route,
+  "Street lights": Lightbulb,
+  "Drainage & sanitation": Waves,
+  "Waste & cleanliness": Recycle,
+  Electricity: Zap,
+  Health: HeartPulse,
+  Education: GraduationCap,
+  "Housing & schemes": House,
+  Other: Ellipsis,
+}
