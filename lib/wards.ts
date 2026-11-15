@@ -1,4 +1,4 @@
-import type { Ward } from "./types.ts"
+export type Ward = { number: number; name: string }
 
 // Pakkana panchayat: 8 wards (as listed in the official local-body table).
 export const WARDS: Ward[] = [
@@ -10,7 +10,6 @@ export const WARDS: Ward[] = [
   "Rackwood Erumadu",
   "Rackwood Pearl",
   "School Mattam Pakkana",
-].map((name, i) => ({ id: `w${i + 1}`, number: i + 1, name }))
+].map((name, i) => ({ number: i + 1, name }))
 
-export const wardName = (id: string | null) =>
-  id ? (WARDS.find((w) => w.id === id)?.name ?? "Unknown") : "Whole panchayat"
+export const wardName = (n: number) => WARDS.find((w) => w.number === n)?.name ?? "Unknown"

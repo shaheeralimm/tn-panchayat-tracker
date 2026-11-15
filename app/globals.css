@@ -1,56 +1,131 @@
 @import "tailwindcss";
 
-@plugin "tailwindcss-animate";
-
-@custom-variant dark (&:is(.dark *));
-
+/* Civic Bento design tokens (Google Stitch export). Names match the Stitch config so markup ports 1:1. */
 @theme {
-  --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
-  --font-ui: var(--font-ui);
-  --font-display: var(--font-display);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
-  --color-border: hsl(214.3 31.8% 91.4%);
-  --color-input: hsl(214.3 31.8% 91.4%);
-  --color-ring: hsl(221.2 83.2% 53.3%);
-  --color-background: hsl(0 0% 100%);
-  --color-foreground: hsl(222.2 84% 4.9%);
+  --color-surface-bright: #faf8ff;
+  --color-surface-tint: #4059aa;
+  --color-tertiary-fixed: #ffdcc3;
+  --color-secondary-fixed-dim: #68dba9;
+  --color-on-tertiary: #ffffff;
+  --color-on-error: #ffffff;
+  --color-on-primary: #ffffff;
+  --color-on-secondary-fixed: #002114;
+  --color-surface-container-low: #f2f3ff;
+  --color-on-secondary-fixed-variant: #005137;
+  --color-primary-fixed: #dce1ff;
+  --color-tertiary-fixed-dim: #ffb77d;
+  --color-on-surface-variant: #444651;
+  --color-inverse-surface: #283044;
+  --color-secondary-fixed: #85f8c4;
+  --color-primary-fixed-dim: #b6c4ff;
+  --color-on-primary-fixed-variant: #264191;
+  --color-surface-dim: #d2d9f4;
+  --color-primary: #00236f;
+  --color-on-primary-container: #90a8ff;
+  --color-surface-variant: #dae2fd;
+  --color-outline-variant: #c5c5d3;
+  --color-outline: #757682;
+  --color-surface-container: #eaedff;
+  --color-on-tertiary-container: #fc922b;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-high: #e2e7ff;
+  --color-on-secondary-container: #00714e;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #82f5c1;
+  --color-on-surface: #131b2e;
+  --color-tertiary: #442100;
+  --color-tertiary-container: #653400;
+  --color-error: #ba1a1a;
+  --color-primary-container: #1e3a8a;
+  --color-surface-container-highest: #dae2fd;
+  --color-secondary: #006c4a;
+  --color-surface: #faf8ff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
 
-  --color-primary: hsl(221.2 83.2% 53.3%);
-  --color-primary-foreground: hsl(210 40% 98%);
-  --color-secondary: hsl(210 40% 96.1%);
-  --color-secondary-foreground: hsl(222.2 47.4% 11.2%);
-  --color-destructive: hsl(0 84.2% 60.2%);
-  --color-destructive-foreground: hsl(210 40% 98%);
-  --color-muted: hsl(214.3 31.8% 91.4%);
-  --color-muted-foreground: hsl(215.4 16.3% 46.9%);
-  --color-accent: hsl(210 40% 96.1%);
-  --color-accent-foreground: hsl(222.2 47.4% 11.2%);
-  --color-card: hsl(210 40% 98%);
-  --color-card-foreground: hsl(222.2 84% 4.9%);
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-body-sm--font-weight: 400;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+  --text-label-lg--letter-spacing: 0.01em;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--font-weight: 600;
+  --text-label-md--letter-spacing: 0.02em;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--font-weight: 600;
+  --text-label-sm--letter-spacing: 0.03em;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 600;
+  --text-headline-sm: 20px;
+  --text-headline-sm--line-height: 28px;
+  --text-headline-sm--font-weight: 600;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--font-weight: 600;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-lg--letter-spacing: -0.015em;
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 56px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-metric-currency: 28px;
+  --text-metric-currency--line-height: 36px;
+  --text-metric-currency--font-weight: 700;
+  --text-metric-currency--letter-spacing: -0.02em;
+  --text-metric-currency-sm: 18px;
+  --text-metric-currency-sm--line-height: 24px;
+  --text-metric-currency-sm--font-weight: 700;
+  --text-metric-currency-sm--letter-spacing: -0.01em;
 
-  --radius-lg: 0.75rem;
-  --radius-md: calc(0.75rem - 2px);
-  --radius-sm: calc(0.75rem - 4px);
-
-  /* Brand (same palette as the TVK tracker) */
-  --color-brand: #2563EB;
-  --color-brand-dark: #1D4ED8;
-  --color-brand-bg: #EFF6FF;
-  --color-good: #15803D;
-  --color-good-bg: #F0FDF4;
-  --color-bad: #DC2626;
-  --color-idle: #6B7280;
+  --spacing-margin: 1rem;
+  --spacing-margin-tablet: 1.5rem;
+  --spacing-margin-desktop: 2rem;
+  --spacing-gutter: 1rem;
+  --spacing-gutter-tablet: 1.25rem;
+  --spacing-gutter-desktop: 1.5rem;
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2rem;
 }
 
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-border, currentColor);
+  html,
+  body {
+    margin: 0;
+    padding: 0;
   }
   body {
-    @apply bg-background text-foreground font-ui;
+    @apply bg-surface text-on-surface font-sans text-body-md antialiased;
+  }
+  /* Rupee amounts, ticket IDs and dates align in columns. */
+  .tabular-nums {
+    font-feature-settings: "tnum" 1, "cv05" 1, "zero" 1;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
   }
 }

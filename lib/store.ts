@@ -1,42 +1,77 @@
-import { kvGet, kvSet } from "./kv"
-import type { Expense, FundReceived, Grievance, PublicGrievance } from "./types"
+import { kvGet, kvIncr, kvSet } from "./kv.ts"
+import { formatTicket } from "./grievance.ts"
+import { seedExpenditures, seedGrievances, seedReceipts } from "./seed.ts"
+import type { Expenditure, FundReceipt, Grievance, GrievanceStatus, ResolvedTicket, TrackedTicket } from "./types.ts"
 
 // Each collection is one JSON array under one key.
 // ponytail: read-modify-write isn't atomic; fine for a village-scale site with 1-2 admins.
 // Upgrade path: one key per record + an index list, or a real database.
-const load = async <T>(key: string) => (await kvGet<T[]>(key)) ?? []
 
-export const getGrievances = () => load<Grievance>("grievances")
-export const getFunds = () => load<FundReceived>("funds")
-export const getExpenses = () => load<Expense>("expenses")
+// Sample data only for the local in-memory store, or when explicitly asked for on a real one.
+const seeding = () => !process.env.KV_REST_API_URL || process.env.SEED_SAMPLE_DATA === "true"
 
-export async function addGrievance(g: Grievance) {
-  await kvSet("grievances", [g, ...(await getGrievances())])
+async function load<T>(key: string, seed: () => T[]): Promise<T[]> {
+  const stored = await kvGet<T[]>(key)
+  if (stored) return stored
+  if (!seeding()) return []
+  const rows = seed()
+  await kvSet(key, rows)
+  return rows
 }
 
-export async function updateGrievance(id: string, patch: Pick<Grievance, "status" | "reply">) {
-  const all = await getGrievances()
-  const i = all.findIndex((g) => g.id === id)
+export const getReceipts = () => load<FundReceipt>("receipts:v2", seedReceipts)
+export const getExpenditures = () => load<Expenditure>("expenditures:v2", seedExpenditures)
+export const getGrievances = () => load<Grievance>("grievances:v2", seedGrievances)
+
+export async function addReceipt(r: FundReceipt) {
+  await kvSet("receipts:v2", [r, ...(await getReceipts())])
+}
+export async function removeReceipt(id: string) {
+  await kvSet("receipts:v2", (await getReceipts()).filter((r) => r.id !== id))
+}
+
+export async function addExpenditure(e: Expenditure) {
+  await kvSet("expenditures:v2", [e, ...(await getExpenditures())])
+}
+export async function removeExpenditure(id: string) {
+  await kvSet("expenditures:v2", (await getExpenditures()).filter((e) => e.id !== id))
+}
+/** Returns the updated row, null if missing, or a string error. */
+export async function updateExpenditure(id: string, patch: Pick<Expenditure, "spentAmount" | "status" | "voucherOrPhotoUrl">) {
+  const all = await getExpenditures()
+  const i = all.findIndex((e) => e.id === id)
   if (i < 0) return null
-  all[i] = { ...all[i], ...patch, updatedAt: new Date().toISOString() }
-  await kvSet("grievances", all)
+  if (patch.spentAmount > all[i].allocatedAmount) return "Spent amount cannot exceed the allocated amount."
+  all[i] = { ...all[i], ...patch }
+  await kvSet("expenditures:v2", all)
   return all[i]
 }
 
-export function toPublic({ mobile: _mobile, ...rest }: Grievance): PublicGrievance {
-  void _mobile
-  return rest
+/** Creates a grievance with the next GRV-<year>-<nnn> ticket for the current calendar year. */
+export async function createGrievance(input: Pick<Grievance, "citizenName" | "mobileNumber" | "wardNumber" | "category" | "description" | "photoUrl">) {
+  const all = await getGrievances()
+  const now = new Date()
+  const year = now.getFullYear()
+  let ticketId: string
+  // The loop also skips numbers already taken by seeded or imported rows.
+  do ticketId = formatTicket(year, await kvIncr(`seq:grv:${year}`))
+  while (all.some((g) => g.ticketId === ticketId))
+  const iso = now.toISOString()
+  const g: Grievance = { ...input, id: crypto.randomUUID(), ticketId, status: "SUBMITTED", adminReply: null, createdAt: iso, updatedAt: iso }
+  await kvSet("grievances:v2", [g, ...all])
+  return g
 }
 
-export async function addFund(f: FundReceived) {
-  await kvSet("funds", [f, ...(await getFunds())])
+export async function updateGrievance(id: string, patch: { status: GrievanceStatus; adminReply: string }) {
+  const all = await getGrievances()
+  const i = all.findIndex((g) => g.id === id)
+  if (i < 0) return null
+  all[i] = { ...all[i], status: patch.status, adminReply: patch.adminReply || null, updatedAt: new Date().toISOString() }
+  await kvSet("grievances:v2", all)
+  return all[i]
 }
-export async function removeFund(id: string) {
-  await kvSet("funds", (await getFunds()).filter((f) => f.id !== id))
-}
-export async function addExpense(e: Expense) {
-  await kvSet("expenses", [e, ...(await getExpenses())])
-}
-export async function removeExpense(id: string) {
-  await kvSet("expenses", (await getExpenses()).filter((e) => e.id !== id))
-}
+
+export const toTracked = ({ ticketId, category, wardNumber, status, adminReply, createdAt, updatedAt }: Grievance): TrackedTicket => ({
+  ticketId, category, wardNumber, status, adminReply, createdAt, updatedAt,
+})
+export const toResolved = (g: Grievance): ResolvedTicket => ({ ...toTracked(g), description: g.description })

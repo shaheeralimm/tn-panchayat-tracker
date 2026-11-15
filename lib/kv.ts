@@ -60,3 +60,20 @@ export async function kvIncrWindow(key: string, ttlSeconds: number): Promise<num
   const [{ result }] = await res.json()
   return Number(result)
 }
+
+/** Increment a counter that never expires. Returns the new value (1 on first use). */
+export async function kvIncr(key: string): Promise<number> {
+  const c = creds()
+  if (!c) {
+    const n = (counters.get(key) ?? 0) + 1
+    counters.set(key, n)
+    return n
+  }
+  const res = await fetch(`${c.url}/incr/${key}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${c.token}` },
+    cache: "no-store",
+  })
+  if (!res.ok) throw new Error(`KV incr failed (${key}): ${res.statusText}`)
+  return Number((await res.json()).result)
+}
