@@ -2,11 +2,12 @@
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { ChevronDown, Landmark, Lock, Menu, X } from "lucide-react"
+import { ChevronDown, Lock, Menu, X } from "lucide-react"
 import { siteConfig } from "@/lib/config"
 import { fyLabel, resolveFy } from "@/lib/fy"
 import { FINANCIAL_YEARS } from "@/lib/types"
 import { cn } from "@/lib/utils"
+import { Logo } from "./Logo"
 
 const LINKS = [
   { href: "/", label: "Funds & Expenditure" },
@@ -41,9 +42,7 @@ export function Navbar() {
     <header className="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
       <div className="h-20 max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop flex items-center justify-between gap-space-md">
         <Link href="/" className="flex items-center gap-space-sm min-w-0" onClick={() => setOpen(false)}>
-          <span className="p-space-sm bg-primary-container text-on-primary rounded-lg shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]">
-            <Landmark className="size-5" />
-          </span>
+          <Logo size={44} priority />
           <span className="flex flex-col min-w-0">
             <span className="flex items-center gap-space-sm">
               <span className="font-display text-title-md text-primary tracking-tight truncate">Gram Panchayat Transparency Portal</span>

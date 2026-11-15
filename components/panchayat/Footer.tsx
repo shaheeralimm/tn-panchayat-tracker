@@ -1,6 +1,7 @@
 import Link from "next/link"
-import { Landmark, Phone, ShieldCheck } from "lucide-react"
+import { Phone, ShieldCheck } from "lucide-react"
 import { siteConfig } from "@/lib/config"
+import { Logo } from "./Logo"
 
 export function Footer() {
   return (
@@ -9,7 +10,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg mb-space-lg">
           <div className="flex flex-col gap-space-xs">
             <div className="flex items-center gap-2">
-              <Landmark className="size-5 text-primary" />
+              <Logo size={32} />
               <span className="font-display text-title-md text-primary">{siteConfig.siteName}</span>
             </div>
             <p className="text-body-sm text-on-surface-variant leading-relaxed">

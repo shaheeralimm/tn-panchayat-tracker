@@ -1,6 +1,6 @@
 "use client"
 import { signIn, signOut } from "next-auth/react"
-import { ShieldCheck } from "lucide-react"
+import { Logo } from "./Logo"
 import { CARD } from "./theme"
 
 export function SignOutButton() {
@@ -15,7 +15,7 @@ export function AdminSignIn({ signedInAs }: { signedInAs: string | null }) {
   return (
     <div className="max-w-md mx-auto px-margin py-space-xl">
       <div className={`${CARD} p-space-xl text-center flex flex-col items-center gap-space-md`}>
-        <span className="w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center"><ShieldCheck className="size-7 text-primary" /></span>
+        <Logo size={72} />
         <h1 className="font-display text-headline-md text-on-surface">Panchayat Admin Portal</h1>
         {signedInAs ? (
           <>

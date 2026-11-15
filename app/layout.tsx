@@ -1,10 +1,7 @@
 import type { Metadata, Viewport } from "next"
-import { Suspense } from "react"
 import { Inter, Plus_Jakarta_Sans } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
-import { Navbar } from "@/components/panchayat/Navbar"
-import { Footer } from "@/components/panchayat/Footer"
 import AuthProvider from "@/components/panchayat/AuthProvider"
 import { siteConfig } from "@/lib/config"
 
@@ -23,12 +20,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
       <body className="min-h-screen flex flex-col">
         <AuthProvider>
-          {/* Navbar reads the ?fy= search param, which needs a Suspense boundary. */}
-          <Suspense fallback={<div className="h-20" />}>
-            <Navbar />
-          </Suspense>
-          <main className="flex-grow w-full pt-20">{children}</main>
-          <Footer />
+          {children}
           <Analytics />
         </AuthProvider>
       </body>
