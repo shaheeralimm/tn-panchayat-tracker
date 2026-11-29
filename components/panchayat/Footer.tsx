@@ -25,12 +25,12 @@ export function Footer() {
           </div>
           <div className="flex flex-col gap-space-xs">
             <span className="text-label-sm text-outline uppercase tracking-wider">Public Grievance Helpdesk</span>
-            {siteConfig.contact && (
-              <div className="flex items-center gap-2 text-on-surface font-display text-title-md">
-                <Phone className="size-4 text-secondary" />
-                <span>{siteConfig.contact}</span>
-              </div>
-            )}
+            <div className="flex items-center gap-2 text-on-surface font-display text-title-md">
+              <Phone className="size-4 text-secondary shrink-0" />
+              <a href={`tel:${siteConfig.contact.replace(/[^\d+]/g, "")}`} className="hover:text-primary transition-colors">
+                {siteConfig.contact}
+              </a>
+            </div>
             <p className="text-body-sm text-on-surface-variant">
               <Link href="/grievances" className="text-primary font-semibold hover:underline">Raise or track a grievance</Link> online. You get a ticket ID to follow every update.
             </p>

@@ -1,5 +1,5 @@
 "use client"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { ChevronDown, Lock, Menu, X } from "lucide-react"
@@ -9,10 +9,12 @@ import { FINANCIAL_YEARS } from "@/lib/types"
 import { cn } from "@/lib/utils"
 import { Logo } from "./Logo"
 
-const LINKS = [
-  { href: "/", label: "Funds & Expenditure" },
-  { href: "/grievances", label: "Submit / Track Grievance" },
-  { href: "/#ledger", label: "Public Works Ledger" },
+type NavId = "funds" | "grievances" | "ledger"
+
+const LINKS: { id: NavId; label: string }[] = [
+  { id: "funds", label: "Funds & Expenditure" },
+  { id: "grievances", label: "Submit / Track Grievance" },
+  { id: "ledger", label: "Public Works Ledger" },
 ]
 
 export function Navbar() {
@@ -20,14 +22,73 @@ export function Navbar() {
   const router = useRouter()
   const params = useSearchParams()
   const [open, setOpen] = useState(false)
+  const [hash, setHash] = useState("")
   const fy = resolveFy(params.get("fy"))
+  const onHome = pathname === "/"
+  const query = params.toString()
+  const homeHref = query ? `/?${query}` : "/"
+
+  useEffect(() => {
+    const sync = () => setHash(window.location.hash)
+    sync()
+    window.addEventListener("hashchange", sync)
+    window.addEventListener("popstate", sync)
+    return () => {
+      window.removeEventListener("hashchange", sync)
+      window.removeEventListener("popstate", sync)
+    }
+  }, [pathname, query])
+
+  // App Router often drops the hash scroll, so land on #ledger ourselves.
+  useEffect(() => {
+    if (!onHome || window.location.hash !== "#ledger") return
+    let tries = 0
+    const timer = window.setInterval(() => {
+      if (window.location.hash !== "#ledger") {
+        window.clearInterval(timer)
+        return
+      }
+      const el = document.getElementById("ledger")
+      if (el) {
+        el.scrollIntoView({ block: "start" })
+        window.clearInterval(timer)
+      } else if (++tries > 20) window.clearInterval(timer)
+    }, 50)
+    return () => window.clearInterval(timer)
+  }, [onHome, query])
+
+  function hrefFor(id: NavId) {
+    if (id === "grievances") return "/grievances"
+    return id === "ledger" ? `${homeHref}#ledger` : homeHref
+  }
+
+  function active(id: NavId) {
+    if (id === "grievances") return pathname === "/grievances"
+    if (id === "ledger") return onHome && hash === "#ledger"
+    return onHome && hash !== "#ledger"
+  }
+
+  function onClick(e: React.MouseEvent<HTMLAnchorElement>, id: NavId) {
+    setOpen(false)
+    if (id === "grievances" || !onHome) return
+    e.preventDefault()
+    if (id === "ledger") {
+      document.getElementById("ledger")?.scrollIntoView({ behavior: "smooth", block: "start" })
+      window.history.pushState(null, "", `${homeHref}#ledger`)
+      setHash("#ledger")
+      return
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" })
+    window.history.pushState(null, "", homeHref)
+    setHash("")
+  }
 
   const fySwitcher = (
     <div className="relative">
       <select
         aria-label="Financial year"
         value={fy}
-        onChange={(e) => router.replace(`/?fy=${e.target.value}`, { scroll: false })}
+        onChange={(e) => router.replace(`/?fy=${e.target.value}${hash === "#ledger" ? "#ledger" : ""}`, { scroll: false })}
         className="appearance-none bg-surface-container-low text-on-surface text-label-sm rounded-lg pl-3 pr-8 py-2 border border-outline-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
       >
         {FINANCIAL_YEARS.map((y) => (
@@ -58,11 +119,14 @@ export function Navbar() {
         <nav className="hidden lg:flex items-center gap-space-xs px-space-xs py-1 rounded-xl bg-surface-container-low">
           {LINKS.map((l) => (
             <Link
-              key={l.href}
-              href={l.href}
+              key={l.id}
+              href={hrefFor(l.id)}
+              scroll={l.id !== "ledger"}
+              aria-current={active(l.id) ? "page" : undefined}
+              onClick={(e) => onClick(e, l.id)}
               className={cn(
                 "px-space-md py-1.5 rounded-lg text-label-md transition-colors",
-                pathname === l.href ? "bg-primary-container text-on-primary font-bold shadow-sm" : "text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface",
+                active(l.id) ? "bg-primary-container text-on-primary font-bold shadow-sm" : "text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface",
               )}
             >
               {l.label}
@@ -88,7 +152,14 @@ export function Navbar() {
       {open && (
         <div className="lg:hidden bg-surface border-t border-outline-variant/60 px-margin py-space-sm flex flex-col">
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="py-3 text-label-lg text-on-surface border-b border-outline-variant/40">
+            <Link
+              key={l.id}
+              href={hrefFor(l.id)}
+              scroll={l.id !== "ledger"}
+              aria-current={active(l.id) ? "page" : undefined}
+              onClick={(e) => onClick(e, l.id)}
+              className={cn("py-3 text-label-lg border-b border-outline-variant/40", active(l.id) ? "text-primary font-bold" : "text-on-surface")}
+            >
               {l.label}
             </Link>
           ))}
