@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Sync Codegraph after changes",
+      "trigger": "Stop",
+      "description": "Refresh this repo's Codegraph index when an agent turn finishes.",
+      "action": {
+        "type": "command",
+        "command": "C:\\Users\\SHAHEER\\AppData\\Local\\codegraph\\current\\bin\\codegraph.cmd sync -q D:\\PersonalWorks\\MYWork\\Shaheer_GitHub\\Panchayat",
+        "timeout": 120
+      }
+    }
+  ]
+}
