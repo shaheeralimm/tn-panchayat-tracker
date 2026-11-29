@@ -1,4 +1,4 @@
-import { AdminSidebar } from "@/components/panchayat/AdminSidebar"
+import { AdminMobileNav, AdminSidebar } from "@/components/panchayat/AdminSidebar"
 import { Logo } from "@/components/panchayat/Logo"
 import { currentSession, isAdminSession } from "@/lib/auth"
 import { siteConfig } from "@/lib/config"
@@ -16,6 +16,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div className="lg:pl-72 flex-grow flex flex-col">
       <AdminSidebar pending={pending} email={email} />
+      <AdminMobileNav pending={pending} />
       <header className="fixed top-0 left-0 lg:left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-margin lg:px-gutter-desktop flex items-center justify-between gap-space-md">
         <div className="flex items-center gap-space-md min-w-0">
           <span className="lg:hidden"><Logo size={32} /></span>
@@ -30,7 +31,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <span className="hidden sm:block text-label-md text-on-surface truncate max-w-48">{email}</span>
         </div>
       </header>
-      <main className="w-full pt-16 px-margin md:px-margin-tablet lg:px-gutter-desktop flex-grow">{children}</main>
+      <main className="w-full pt-28 lg:pt-16 px-margin md:px-margin-tablet lg:px-gutter-desktop flex-grow">{children}</main>
     </div>
   )
 }

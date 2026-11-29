@@ -5,11 +5,11 @@ import { Logo } from "./Logo"
 import { SignOutButton } from "./AdminSignIn"
 
 const NAV = [
-  { href: "/admin", label: "Overview / Summary", Icon: LayoutDashboard, active: true },
-  { href: "/admin#form-fund-receipt", label: "Add Fund Receipt", Icon: Banknote },
-  { href: "/admin#form-log-expenditure", label: "Log Expenditure & Works", Icon: HardHat },
-  { href: "/admin#grievance-resolution-desk", label: "Grievances & Redressal", Icon: MessageSquareReply, badge: true },
-  { href: "/admin#ledger-records", label: "Ledger Records", Icon: Library },
+  { href: "/admin", label: "Overview / Summary", short: "Overview", Icon: LayoutDashboard, active: true },
+  { href: "/admin#form-fund-receipt", label: "Add Fund Receipt", short: "Receipts", Icon: Banknote },
+  { href: "/admin#form-log-expenditure", label: "Log Expenditure & Works", short: "Expenditure", Icon: HardHat },
+  { href: "/admin#grievance-resolution-desk", label: "Grievances & Redressal", short: "Grievances", Icon: MessageSquareReply, badge: true },
+  { href: "/admin#ledger-records", label: "Ledger Records", short: "Ledger", Icon: Library },
 ]
 
 export function AdminSidebar({ pending, email }: { pending: number; email: string }) {
@@ -45,5 +45,21 @@ export function AdminSidebar({ pending, email }: { pending: number; email: strin
         </div>
       </div>
     </aside>
+  )
+}
+
+/** Same links as the sidebar. The sidebar is desktop-only; this strip is the nav below 1024px. */
+export function AdminMobileNav({ pending }: { pending: number }) {
+  return (
+    <nav aria-label="Admin sections" className="lg:hidden fixed top-16 inset-x-0 z-30 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] overflow-x-auto">
+      <div className="flex gap-1 px-margin py-2 w-max">
+        {NAV.map(({ href, short, badge }) => (
+          <Link key={href} href={href} className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container text-label-md text-on-surface">
+            {short}
+            {badge && pending > 0 && <span className="px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm">{pending}</span>}
+          </Link>
+        ))}
+      </div>
+    </nav>
   )
 }
