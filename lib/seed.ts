@@ -1,7 +1,7 @@
 import type { Expenditure, FundReceipt, Grievance } from "./types.ts"
 
-// Sample data so a fresh local database is not empty. Never loaded into a live KV store
-// unless SEED_SAMPLE_DATA=true (see lib/store.ts).
+// Sample data so a fresh in-memory store is not empty. Loaded into Supabase only when
+// SEED_SAMPLE_DATA=true and fund_receipts is empty (see lib/store.ts).
 
 export const seedReceipts = (): FundReceipt[] => [
   { id: "r1", financialYear: "2026-27", fundSource: "15th Finance Commission", sanctionOrderNo: "MoPR/15FC/2026/PKN-01", amount: 5200000, receivedDate: "2026-04-18", remarks: "First instalment, tied and untied" },

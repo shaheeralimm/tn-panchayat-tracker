@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import { put } from "@vercel/blob"
 import { fail } from "@/lib/api"
-import { kvIncrWindow } from "@/lib/kv"
+import { hitRate } from "@/lib/rate"
 import { validatePhoto } from "@/lib/grievance"
 import { firstError, grievanceSchema } from "@/lib/schemas"
 import { createGrievance } from "@/lib/store"
@@ -23,7 +23,7 @@ export async function POST(req: Request) {
 
   // Rate limit: 5 per hour per IP, 5 per day per mobile.
   const ip = (req.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim()
-  if ((await kvIncrWindow(`rl:ip:${ip}`, 3600)) > 5 || (await kvIncrWindow(`rl:m:${parsed.data.mobileNumber}`, 86400)) > 5)
+  if ((await hitRate(`rl:ip:${ip}`, 3600)) > 5 || (await hitRate(`rl:m:${parsed.data.mobileNumber}`, 86400)) > 5)
     return fail("Too many submissions. Please try again later.", 429)
 
   let photoUrl = ""

@@ -14,7 +14,7 @@ npm run dev
 
 Open http://localhost:3000. Admin is http://localhost:3000/admin.
 
-Without `KV_REST_API_URL`, data stays in memory and disappears on restart. That store is also not shared across Vercel instances, so a deploy will not keep receipts, spending, or grievances until Supabase is connected. Do not create an Upstash database. Supabase replaces it. See `PLAN.md`.
+Without `SUPABASE_URL` and `SUPABASE_SECRET_KEY` (or the legacy `SUPABASE_SERVICE_ROLE_KEY`), data stays in memory and disappears on restart. Run `supabase/schema.sql` once in the Supabase SQL editor, then set both variables. The secret key stays server-only. Admin sign-in is NextAuth with Google, not Supabase Auth. See `PLAN.md`.
 
 ## Checks
 

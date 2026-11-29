@@ -3,6 +3,7 @@ import { formatTicket, normMobile, normTicket, TICKET_RE, validMobile, validateP
 import { fyOfDate, resolveFy } from "./fy.ts"
 import { grievanceSchema, expenditureSchema, grievanceUpdateSchema } from "./schemas.ts"
 import { buildDashboard } from "./dashboard.ts"
+import { expenditureFromRow, expenditureToRow, grievanceFromRow, grievanceToRow, receiptFromRow, receiptToRow } from "./rows.ts"
 import { seedExpenditures, seedGrievances, seedReceipts } from "./seed.ts"
 
 assert.equal(formatTicket(2026, 1), "GRV-2026-001")
@@ -32,6 +33,15 @@ assert.ok(expenditureSchema.safeParse(work).success)
 assert.ok(!expenditureSchema.safeParse({ ...work, spentAmount: "2000" }).success)
 assert.ok(!expenditureSchema.safeParse({ ...work, voucherOrPhotoUrl: "javascript:alert(1)" }).success)
 assert.ok(!grievanceUpdateSchema.safeParse({ id: "x", status: "RESOLVED", adminReply: "" }).success)
+
+const receipt = seedReceipts()[0]
+const receiptRow = receiptToRow(receipt)
+assert.deepEqual(receiptFromRow(receiptRow), receipt)
+assert.equal(receiptFromRow({ ...receiptRow, amount: "5200000" }).amount, 5200000)
+const workRow = seedExpenditures()[0]
+assert.deepEqual(expenditureFromRow(expenditureToRow(workRow)), workRow)
+const grievanceRow = seedGrievances()[0]
+assert.deepEqual(grievanceFromRow(grievanceToRow(grievanceRow)), grievanceRow)
 
 const d = buildDashboard("2026-27", seedReceipts(), seedExpenditures(), seedGrievances())
 assert.equal(d.received, 14500000) // matches the Stitch mock: ₹1,45,00,000

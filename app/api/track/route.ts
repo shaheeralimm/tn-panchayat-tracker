@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { fail, parseJson } from "@/lib/api"
-import { kvIncrWindow } from "@/lib/kv"
+import { hitRate } from "@/lib/rate"
 import { normMobile, normTicket, TICKET_RE, validMobile } from "@/lib/grievance"
 import { trackSchema } from "@/lib/schemas"
 import { getGrievances, toTracked } from "@/lib/store"
@@ -16,7 +16,7 @@ export async function POST(req: Request) {
 
   // Throttle guessing: 20 lookups per hour per IP.
   const ip = (req.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim()
-  if ((await kvIncrWindow(`rl:track:${ip}`, 3600)) > 20) return fail("Too many attempts. Try again later.", 429)
+  if ((await hitRate(`rl:track:${ip}`, 3600)) > 20) return fail("Too many attempts. Try again later.", 429)
 
   const mobile = normMobile(q)
   const found = (await getGrievances()).filter((g) => (byTicket ? g.ticketId === ticket : g.mobileNumber === mobile))
